@@ -1,26 +1,35 @@
 <!-- layout: center -->
+<!-- figlet: roman -->
 
-# bytebeat再訪
+# Byte
+# Beat 
+# in Rust
 
-onishi50annex 新春LT大会
+onishi50 新春LT大会
 
 ---
 
+<!-- layout: center -->
+<!-- image_max_width: 15% -->
+
 # こんにちはamagiです
 
-2013年 はてなインターンでid:onishiさんに遭遇
+![](./amagi.png)
+
+2013年 はてなインターンで id:onishi さんに初遭遇
 
 ---
 
 # インターン生LT大会
 
-TODO: Perlで一行音楽
+![](./intern.png)
 
 ---
 
 <!-- layout: center -->
+<!-- figlet -->
 
-# bytebeat
+# Bytebeat...?
 
 ---
 
@@ -28,25 +37,30 @@ TODO: Perlで一行音楽
 
 `main(){ for(;;t++) putchar(t*t>>7) }` を/dev/dsp等に向けて実行すると音がでる
 
+- 元々はCで書かれていたが、その後JSでエディターが作成され、コミュニティが発展
+
+![](./html5bytebeat.png)
+
 ---
 
 # 基本
 
 - `t`: ノコギリ波
-- `(t%2)-0.5`: 矩形波
+- `t&32`: 矩形波
+- `Math.random()`: ホワイトノイズ
 
 # テク
-- `"".charCodeAt()`: メロディ
 
-- だんだんsound shaderっぽく構築的になってくる
-- 魔術性は少ない
+- `sin(t * "ABC".charCodeAt(i))`: メロディ
+
+だんだん構築的になってくる
+
 
 ---
+<!-- layout: center -->
 
-# 頑張れば曲が作れる
-
-TODO: viznutスクショ
-
+![](./viznut.png)
+頑張れば曲が作れる
 
 ---
 
@@ -59,6 +73,32 @@ TODO: viznutスクショ
 
 <!-- layout: center -->
 
-# デキタヨ
+# Clawd君 < デキタヨ
 
-DEMO
+---
+
+# 構成
+
+- Ratatui (Rust向けTUIフレームワーク) でUI構築
+- cpalで音声出力
+- JSサブセットのパーサーをつくり、audio callbackで実行
+- 現状そこまで重かったりはしない
+
+---
+
+# 一応Webでも動く……？
+
+- Ratzillaを使うとRatatuiアプリをDOM/Canvas/WebGL2で動かせる
+  - フォントの扱いが面倒
+- 重い？
+  - ASTを毎サンプルevalしている
+  - ASTをJSに変換して実行したら速くなりそう
+
+
+---
+
+# まとめ
+
+特になし
+役に立たないツール楽しいね
+Thx!
